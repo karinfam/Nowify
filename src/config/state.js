@@ -11,6 +11,7 @@ export const DEFAULT_STATE = {
   showNextTrack: false,
   cassetteStyle: "classic",
   gameboyArt: false,
+  winampVis: true,
   /** Spotify queue label: "always" = every poll; "perSong" = hold last title until track changes */
   nextTrackMode: "always",
   showBpm: false,
@@ -195,7 +196,8 @@ export function isUniqueLayout(layout) {
     layout === "gameboy" ||
     layout === "hud" ||
     layout === "stickynote" ||
-    layout === "spotifycard"
+    layout === "spotifycard" ||
+    layout === "winamp"
   );
 }
 

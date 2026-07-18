@@ -604,6 +604,9 @@ function renderContentContent() {
     if (state.layout === "gameboy") {
       rows.push(compactToggle("Album art", "gameboyArt", true, "Pixelated art on screen"));
     }
+    if (state.layout === "winamp") {
+      rows.push(compactToggle("Visualizer", "winampVis", true, "Animated spectrum analyzer"));
+    }
     rows.push(compactToggle("Idle message", "showIdleMessage", true, "", TOGGLE_KEY_TIPS.showIdleMessage));
     return rows.join("");
   }
@@ -1517,6 +1520,17 @@ async function openPresetsModal(options = {}) {
         layout: "spotifycard",
         theme: "obsidian",
         transparent: false,
+      },
+    },
+    {
+      name: "winamp",
+      label: "Winamp",
+      desc: "Classic MP3 player with spectrum analyzer",
+      state: {
+        layout: "winamp",
+        theme: "obsidian",
+        transparent: true,
+        winampVis: true,
       },
     },
   ];

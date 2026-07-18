@@ -122,7 +122,7 @@ function getPlaybackTransitionRoot() {
     return null;
   }
   return app.querySelector(
-    ".vl-wrap, .tm-wrap, .cs-wrap, .gb-wrap, .hud-wrap, .sn-wrap, .sc-wrap"
+    ".vl-wrap, .tm-wrap, .cs-wrap, .gb-wrap, .hud-wrap, .sn-wrap, .sc-wrap, .wa-wrap"
   );
 }
 
@@ -162,7 +162,8 @@ function isSpecialLayout(layout) {
     layout === "gameboy" ||
     layout === "hud" ||
     layout === "stickynote" ||
-    layout === "spotifycard"
+    layout === "spotifycard" ||
+    layout === "winamp"
   );
 }
 
@@ -205,6 +206,10 @@ async function getSpecialPreset(layout) {
   if (layout === "spotifycard") {
     ensureStylesheet("src/styles/spotifycard.css");
     return import("../layouts/spotifycard.js");
+  }
+  if (layout === "winamp") {
+    ensureStylesheet("src/styles/winamp.css");
+    return import("../layouts/winamp.js");
   }
   return null;
 }
@@ -780,6 +785,7 @@ export function parseConfig() {
     showNextTrack: toBool(params.get("showNextTrack"), false),
     cassetteStyle: params.get("cassetteStyle") || "classic",
     gameboyArt: params.get("gameboyArt") === "1",
+    winampVis: params.get("winampVis") !== "0",
     nextTrackMode: params.get("nextTrackMode") === "perSong" ? "perSong" : "always",
     showAlbum: toBool(params.get("showAlbum"), false),
     showPlayState: toBool(params.get("showPlayState"), false),
@@ -1359,7 +1365,7 @@ async function initSongifyStandardOverlay() {
     if (app.querySelector(".nw-overlay")) return true;
     return Boolean(
       app.querySelector(
-        ".vl-wrap, .tm-wrap, .cs-wrap, .gb-wrap, .hud-wrap, .sn-wrap, .sc-wrap"
+        ".vl-wrap, .tm-wrap, .cs-wrap, .gb-wrap, .hud-wrap, .sn-wrap, .sc-wrap, .wa-wrap"
       )
     );
   }
