@@ -16,6 +16,7 @@ export const LAYOUT_LABELS = {
   hud: "HUD",
   stickynote: "Sticky Note",
   spotifycard: "Spotify Card",
+  winamp: "Winamp",
   custom: "Custom",
 };
 
@@ -33,6 +34,7 @@ export const LAYOUT_HINTS_SHORT = {
   hud: "Fighter HUD preset",
   stickynote: "Pinned note preset",
   spotifycard: "Social share card preset",
+  winamp: "Classic MP3 player preset",
   custom: "Full custom editor",
 };
 
@@ -52,6 +54,7 @@ export const LAYOUT_TOOLTIPS = {
   hud: "Heads-up display with targeting reticle.",
   stickynote: "Handwritten note with pin.",
   spotifycard: "Spotify social share card style.",
+  winamp: "Classic desktop MP3 player with spectrum analyzer.",
   custom: "Full visual editor for colors, sizing, and advanced layout.",
 };
 
@@ -108,6 +111,7 @@ export const LAYOUT_OPTIONS = {
   hud: { showProgress: true, showBpm: true, transparent: true, moodSync: false },
   stickynote: { showProgress: true, showBpm: false, transparent: true, moodSync: false },
   spotifycard: { showProgress: true, showBpm: false, transparent: false, moodSync: false },
+  winamp: { showProgress: true, showBpm: true, transparent: false, moodSync: false },
   custom: { showProgress: true, showBpm: true, transparent: true, moodSync: true },
 };
 
