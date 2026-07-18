@@ -1,13 +1,9 @@
-:root {
-  --wa-lcd: #00e800;
-  --wa-title: #d8c078;
-  --wa-chrome: #292939;
-  --wa-chrome-light: #3d3d52;
-  --wa-chrome-dark: #16161f;
-  --wa-bevel-light: #5c5c7a;
-  --wa-bevel-dark: #0a0a10;
-  --wa-screen: #000;
-}
+/*
+ * Layout rules adapted from webamp (https://github.com/captbaritone/webamp)
+ * packages/webamp/css/webamp.css and main-window.css
+ * The MIT License (MIT) - Copyright (c) 2015 Jordan Eldredge
+ * Sprite images load from winamp-base-skin.css (same origin).
+ */
 
 .wa-wrap {
   display: flex;
@@ -16,158 +12,210 @@
   width: 100%;
   height: 100%;
   padding: 8px;
+  --wa-scale: 2;
 }
 
-.wa-body {
-  width: 340px;
-  background: var(--wa-chrome);
-  border: 2px solid;
-  border-color: var(--wa-bevel-light) var(--wa-bevel-dark) var(--wa-bevel-dark) var(--wa-bevel-light);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  font-family: "Courier New", monospace;
-  image-rendering: pixelated;
-  text-rendering: optimizeSpeed;
+.wa-wrap #webamp {
+  position: relative;
+  width: calc(275px * var(--wa-scale));
+  height: calc(116px * var(--wa-scale));
+}
+
+#webamp canvas {
+  -webkit-user-select: none;
+  -moz-user-select: none;
   user-select: none;
-  display: flex;
-  flex-direction: column;
 }
 
-/* ---- Titlebar ---- */
-
-.wa-titlebar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 16px;
-  padding: 0 4px;
-  background: linear-gradient(180deg, var(--wa-chrome-light), var(--wa-chrome));
-  border-bottom: 1px solid var(--wa-bevel-dark);
+#webamp * {
+  box-sizing: content-box;
+  -webkit-box-sizing: content-box;
 }
 
-.wa-title-lines {
-  flex: 1;
-  height: 8px;
-  background: repeating-linear-gradient(
-    180deg,
-    var(--wa-bevel-light) 0 1px,
-    transparent 1px 2px
-  );
-  opacity: 0.5;
+#webamp *:focus {
+  outline: 0;
 }
 
-.wa-title-text {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  color: var(--wa-title);
-  text-shadow: 1px 1px 0 var(--wa-bevel-dark);
+/* Range input css reset */
+#webamp input[type="range"] {
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  pointer-events: none; /* display-only overlay */
+}
+#webamp input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+#webamp input[type="range"]::-moz-range-thumb {
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+#webamp input[type="range"]::-moz-range-track {
+  border: none;
+  background: none;
 }
 
-.wa-title-btns {
-  display: flex;
-  gap: 2px;
-}
-
-.wa-title-btn {
-  width: 8px;
-  height: 8px;
-  background: var(--wa-chrome-light);
-  border: 1px solid;
-  border-color: var(--wa-bevel-light) var(--wa-bevel-dark) var(--wa-bevel-dark) var(--wa-bevel-light);
-}
-
-.wa-title-btn-close {
-  background: var(--wa-chrome);
-}
-
-/* ---- Main display ---- */
-
-.wa-main {
-  display: flex;
-  gap: 8px;
-  padding: 8px;
-}
-
-.wa-clock-box {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--wa-screen);
-  border: 1px solid;
-  border-color: var(--wa-bevel-dark) var(--wa-bevel-light) var(--wa-bevel-light) var(--wa-bevel-dark);
-  padding: 6px 8px;
-  min-width: 96px;
-  justify-content: center;
-}
-
-.wa-playstate {
-  color: var(--wa-lcd);
-  font-size: 10px;
-  line-height: 1;
-}
-
-.wa-playstate.wa-state-paused {
-  animation: wa-blink 1.2s steps(1) infinite;
-}
-
-@keyframes wa-blink {
-  0%,
-  100% {
+@keyframes blink {
+  0% {
     opacity: 1;
   }
   50% {
-    opacity: 0.15;
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
-.wa-time {
-  color: var(--wa-lcd);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-shadow: 0 0 6px color-mix(in srgb, var(--wa-lcd) 60%, transparent);
-  font-variant-numeric: tabular-nums;
+#webamp .character {
+  display: inline-block;
+  vertical-align: top;
+  width: 5px;
+  height: 6px;
+  text-indent: -9999px;
 }
 
-.wa-right {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+#webamp .window {
+  position: absolute;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -o-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+  -ms-interpolation-mode: nearest-neighbor;
+  -webkit-transform: translateZ(0);
 }
 
-/* ---- Marquee ---- */
+/* ---- Main window (metrics from webamp main-window.css) ---- */
 
-.wa-marquee {
-  background: var(--wa-screen);
-  border: 1px solid;
-  border-color: var(--wa-bevel-dark) var(--wa-bevel-light) var(--wa-bevel-light) var(--wa-bevel-dark);
-  padding: 3px 4px;
+#webamp #main-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 116px;
+  width: 275px;
+  transform: translateZ(0) scale(var(--wa-scale, 2));
+  transform-origin: top left;
+  image-rendering: pixelated;
+}
+
+#webamp #title-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 14px;
+  width: 275px;
+}
+
+#webamp #option-context,
+#webamp #minimize,
+#webamp #shade,
+#webamp #close {
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  top: 3px;
+}
+
+#webamp #title-bar #option-context {
+  left: 6px;
+}
+#webamp #title-bar #minimize {
+  left: 244px;
+}
+#webamp #title-bar #shade {
+  left: 254px;
+}
+#webamp #title-bar #close {
+  left: 264px;
+}
+
+#webamp #clutter-bar {
+  position: absolute;
+  top: 22px;
+  left: 10px;
+  height: 43px;
+  width: 8px;
+}
+
+#webamp #play-pause {
+  position: absolute;
+  top: 28px;
+  left: 26px;
+  height: 9px;
+  width: 9px;
+  background-repeat: no-repeat;
+}
+
+#webamp .webamp-status #time {
+  position: absolute;
+  left: 39px;
+  top: 26px;
+  height: 13px;
+  width: 59px;
+}
+
+#webamp .pause .webamp-status #time {
+  animation: blink 2s step-start 1s infinite;
+}
+
+#webamp .webamp-status #time #minute-first-digit {
+  position: absolute;
+  left: 9px;
+  height: 13px;
+  width: 9px;
+}
+#webamp .webamp-status #time #minute-second-digit {
+  position: absolute;
+  left: 21px;
+  height: 13px;
+  width: 9px;
+}
+#webamp .webamp-status #time #second-first-digit {
+  position: absolute;
+  left: 39px;
+  height: 13px;
+  width: 9px;
+}
+#webamp .webamp-status #time #second-second-digit {
+  position: absolute;
+  left: 51px;
+  height: 13px;
+  width: 9px;
+}
+
+#webamp #main-window #visualizer {
+  position: absolute;
+  top: 43px;
+  left: 24px;
+  width: 76px;
+  height: 16px;
+}
+
+#webamp #marquee {
+  position: absolute;
+  left: 111px;
+  top: 24px;
+  width: 154px;
+  height: 6px;
   overflow: hidden;
-  white-space: nowrap;
+  display: block;
+  padding: 3px 0px;
 }
 
-.wa-marquee-inner {
+#webamp #marquee .wa-marquee-inner {
   display: inline-flex;
   white-space: nowrap;
 }
 
-.wa-marquee-chunk {
-  color: var(--wa-lcd);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
-
-.wa-marquee.wa-scroll .wa-marquee-chunk {
-  padding-right: 32px;
-}
-
-.wa-marquee.wa-scroll .wa-marquee-inner {
-  animation: wa-marquee-loop var(--wa-marquee-duration, 12s) linear infinite;
+#webamp #marquee.wa-scroll .wa-marquee-inner {
+  animation: wa-marquee-loop var(--wa-marquee-duration, 16s)
+    steps(var(--wa-marquee-steps, 30)) infinite;
 }
 
 @keyframes wa-marquee-loop {
@@ -179,161 +227,207 @@
   }
 }
 
-/* ---- kbps/khz boxes + lamps ---- */
-
-.wa-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.wa-meta-box {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
-  background: var(--wa-screen);
-  border: 1px solid;
-  border-color: var(--wa-bevel-dark) var(--wa-bevel-light) var(--wa-bevel-light) var(--wa-bevel-dark);
-  padding: 2px 4px;
-}
-
-.wa-meta-value {
-  color: var(--wa-lcd);
-  font-size: 9px;
-  font-weight: 700;
-  min-width: 18px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.wa-meta-label {
-  color: var(--wa-title);
-  font-size: 7px;
-  letter-spacing: 0.05em;
-}
-
-.wa-lamp {
-  font-size: 7px;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.18);
-  font-weight: 700;
-}
-
-.wa-lamp.wa-lamp-on {
-  color: var(--wa-lcd);
-  text-shadow: 0 0 4px color-mix(in srgb, var(--wa-lcd) 60%, transparent);
-}
-
-.wa-lamp:last-child {
-  margin-left: auto;
-}
-
-/* ---- Visualizer ---- */
-
-.wa-vis {
-  width: 100%;
-  height: 22px;
-  background: var(--wa-screen);
-  border: 1px solid;
-  border-color: var(--wa-bevel-dark) var(--wa-bevel-light) var(--wa-bevel-light) var(--wa-bevel-dark);
-  image-rendering: pixelated;
-}
-
-.wa-vis-off {
+#webamp .media-info #kbps {
+  position: absolute;
+  left: 111px;
+  top: 43px;
+  width: 15px;
   height: 6px;
-  background: var(--wa-chrome-dark);
+  overflow: hidden;
 }
 
-/* ---- Seek bar ---- */
-
-.wa-seek {
-  position: relative;
-  height: 10px;
-  margin: 0 8px 6px;
-  background: var(--wa-chrome-dark);
-  border: 1px solid;
-  border-color: var(--wa-bevel-dark) var(--wa-bevel-light) var(--wa-bevel-light) var(--wa-bevel-dark);
-}
-
-.wa-seek-fill {
+#webamp .media-info #khz {
   position: absolute;
-  inset: 1px auto 1px 1px;
-  width: 0%;
-  background: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wa-lcd) 45%, var(--wa-chrome-dark)) 0 2px,
-    var(--wa-chrome-dark) 2px 4px
-  );
+  left: 156px;
+  top: 43px;
+  width: 10px;
+  height: 6px;
+  overflow: hidden;
 }
 
-.wa-seek-thumb {
+#webamp .media-info .mono-stereo {
   position: absolute;
-  top: -2px;
-  left: 0;
-  width: 28px;
+  left: 212px;
+  top: 41px;
+  width: 57px;
   height: 12px;
-  background: linear-gradient(180deg, var(--wa-chrome-light), var(--wa-chrome));
-  border: 1px solid;
-  border-color: var(--wa-bevel-light) var(--wa-bevel-dark) var(--wa-bevel-dark) var(--wa-bevel-light);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
-/* ---- Bottom row ---- */
-
-.wa-bottom {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px 8px;
+#webamp .media-info .mono-stereo div {
+  position: absolute;
+  height: 12px;
 }
 
-.wa-transport {
-  display: flex;
+#webamp .media-info .mono-stereo #mono {
+  width: 27px;
 }
 
-.wa-btn {
-  width: 24px;
+#webamp .media-info .mono-stereo #stereo {
+  left: 27px;
+  width: 29px;
+}
+
+#webamp #volume {
+  position: absolute;
+  left: 107px;
+  top: 57px;
+  height: 13px;
+  width: 68px;
+  background-position: 0 0;
+}
+
+#webamp #volume input {
+  height: 13px;
+  width: 65px;
+  display: block;
+}
+#webamp #volume input::-webkit-slider-thumb {
+  top: 1px;
+  height: 11px;
+  width: 14px;
+}
+#webamp #volume input::-moz-range-thumb {
+  top: 1px;
+  height: 11px;
+  width: 14px;
+}
+
+#webamp #balance {
+  position: absolute;
+  left: 177px;
+  top: 57px;
+  height: 13px;
+  width: 38px;
+  background-position: 0 0;
+}
+
+#webamp #balance::-webkit-slider-thumb {
+  top: 1px;
+  height: 11px;
+  width: 14px;
+}
+#webamp #balance::-moz-range-thumb {
+  top: 1px;
+  height: 11px;
+  width: 14px;
+}
+
+#webamp .windows {
+  position: absolute;
+  left: 219px;
+  top: 58px;
+  width: 46px;
+  height: 12px;
+}
+
+#webamp .windows div {
+  position: absolute;
+  width: 23px;
+  height: 12px;
+}
+
+#webamp .windows #equalizer-button {
+  left: 0;
+}
+
+#webamp .windows #playlist-button {
+  left: 23px;
+}
+
+#webamp #position {
+  position: absolute;
+  left: 16px;
+  top: 72px;
+  width: 248px;
+  height: 10px;
+}
+
+#webamp #position::-webkit-slider-thumb {
+  height: 10px;
+  width: 29px;
+  -webkit-box-sizing: border-box;
+  position: relative;
+}
+
+#webamp #position::-moz-range-thumb {
+  height: 10px;
+  width: 29px;
+}
+
+#webamp .play #position::-webkit-slider-thumb {
+  visibility: visible;
+}
+
+#webamp .actions div {
   height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 8px;
-  color: var(--wa-chrome-dark);
-  background: linear-gradient(180deg, var(--wa-chrome-light), var(--wa-chrome));
-  border: 1px solid;
-  border-color: var(--wa-bevel-light) var(--wa-bevel-dark) var(--wa-bevel-dark) var(--wa-bevel-light);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.65);
+  width: 23px;
+  position: absolute;
 }
 
-.wa-btn-eject {
-  margin-left: 4px;
+#webamp .actions #previous {
+  top: 88px;
+  left: 16px;
+}
+#webamp .actions #play {
+  top: 88px;
+  left: 39px;
+}
+#webamp .actions #pause {
+  top: 88px;
+  left: 62px;
+}
+#webamp .actions #stop {
+  top: 88px;
+  left: 85px;
+}
+#webamp .actions #next {
+  top: 88px;
+  left: 108px;
+  width: 22px;
 }
 
-.wa-mode-lamps {
-  display: flex;
-  gap: 6px;
-  margin-left: auto;
+#webamp #eject {
+  position: absolute;
+  top: 89px;
+  left: 136px;
+  height: 16px;
+  width: 22px;
 }
 
-.wa-mode {
-  font-size: 6px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.2);
+#webamp .shuffle-repeat {
+  position: absolute;
+  top: 89px;
+  left: 164px;
+  width: 74px;
 }
 
-.wa-toggles {
-  display: flex;
+#webamp .shuffle-repeat div {
+  position: absolute;
+  height: 15px;
 }
 
-.wa-toggle {
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 2px 6px;
-  color: var(--wa-title);
-  background: linear-gradient(180deg, var(--wa-chrome-light), var(--wa-chrome));
-  border: 1px solid;
-  border-color: var(--wa-bevel-light) var(--wa-bevel-dark) var(--wa-bevel-dark) var(--wa-bevel-light);
+#webamp .shuffle-repeat #shuffle {
+  width: 47px;
+}
+
+#webamp .shuffle-repeat #repeat {
+  left: 46px;
+  width: 28px;
+}
+
+#webamp #about {
+  position: absolute;
+  top: 91px;
+  left: 253px;
+  height: 15px;
+  width: 13px;
+}
+
+#webamp .digit {
+  position: absolute;
+  display: inline-block;
+  width: 9px;
+  height: 13px;
+  background-repeat: no-repeat;
+  text-indent: -9999px;
 }
