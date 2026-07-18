@@ -132,6 +132,12 @@ function applyPlaybackTransitions(track) {
     return;
   }
   const playing = track.isPlaying !== false;
+  // The Winamp preset is a player window, not a now-playing card: it stays
+  // visible while paused (blinking clock) instead of animating out.
+  if (config.layout === "winamp") {
+    wasPlaying = playing;
+    return;
+  }
   const root = getPlaybackTransitionRoot();
   if (!root) {
     wasPlaying = playing;
