@@ -208,6 +208,7 @@ async function getSpecialPreset(layout) {
     return import("../layouts/spotifycard.js");
   }
   if (layout === "winamp") {
+    ensureStylesheet("src/styles/winamp-base-skin.css");
     ensureStylesheet("src/styles/winamp.css");
     return import("../layouts/winamp.js");
   }
